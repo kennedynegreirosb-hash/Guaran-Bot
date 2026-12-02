@@ -125,6 +125,13 @@ const voiceInputButton = document.querySelector('#voice-input');
 const voiceOutputButton = document.querySelector('#voice-output');
 const voiceStatus = document.querySelector('#voice-status');
 let readResponsesAloud = false;
+let availableSpeechVoices = [];
+
+function refreshSpeechVoices() {
+  if ('speechSynthesis' in window) availableSpeechVoices = window.speechSynthesis.getVoices();
+}
+refreshSpeechVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', refreshSpeechVoices);
 
 function addMessage(text, from) {
   if (welcome) welcome.remove();
@@ -149,9 +156,24 @@ function speakResponse(text) {
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'pt-BR';
-  const portugueseVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase() === 'pt-br')
-    || window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith('pt'));
-  if (portugueseVoice) utterance.voice = portugueseVoice;
+  utterance.rate = 0.96;
+  utterance.pitch = 1.03;
+  utterance.volume = 1;
+  const voices = availableSpeechVoices.length ? availableSpeechVoices : window.speechSynthesis.getVoices();
+  const feminineHints = /\b(female|woman|feminina|maria|francisca|luciana|camila|julia|bruna|raquel|helena|isabela|isabel|fernanda|bianca|ana|mariana|clara|sofia|gabriela|tatiana|monica|carolina)\b/;
+  const naturalHints = /\b(natural|online|neural|premium|enhanced)\b/;
+  const preferredVoice = voices
+    .filter(voice => voice.lang.toLowerCase().startsWith('pt'))
+    .map(voice => {
+      const name = voice.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const languageScore = voice.lang.toLowerCase() === 'pt-br' ? 100 : 30;
+      const feminineScore = feminineHints.test(name) ? 50 : 0;
+      const naturalScore = naturalHints.test(name) ? 30 : 0;
+      const defaultScore = voice.default ? 5 : 0;
+      return { voice, score: languageScore + feminineScore + naturalScore + defaultScore };
+    })
+    .sort((a, b) => b.score - a.score)[0]?.voice;
+  if (preferredVoice) utterance.voice = preferredVoice;
   window.speechSynthesis.speak(utterance);
 }
 

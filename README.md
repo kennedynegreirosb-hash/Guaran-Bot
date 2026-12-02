@@ -26,7 +26,7 @@ O formulário só mantém os campos na página aberta. Ele não envia nem salva 
 
 ## Voz
 
-Toque no microfone para falar a pergunta; o navegador solicitará permissão de microfone nesse momento. Ative o botão de alto-falante para ouvir as respostas em português. O reconhecimento depende dos recursos do navegador e pode usar o serviço de voz dele; o protótipo não grava nem salva áudio. Se o navegador não oferecer reconhecimento de fala, digite a pergunta normalmente.
+Toque no microfone para falar a pergunta; o navegador solicitará permissão de microfone nesse momento. Ative o botão de alto-falante para ouvir as respostas em português. A leitura prefere uma voz feminina em português do Brasil e prioriza vozes marcadas como naturais pelo navegador, com ritmo levemente mais calmo. A voz disponível depende das opções do navegador e do dispositivo. O reconhecimento depende dos recursos do navegador e pode usar o serviço de voz dele; o protótipo não grava nem salva áudio. Se o navegador não oferecer reconhecimento de fala, digite a pergunta normalmente.
 
 ## Entregáveis
 
