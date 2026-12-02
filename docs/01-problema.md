@@ -1,20 +1,16 @@
-# Nome do assistente
-AprendeIA
-
-# Dupla: [nomes]
-[Preencher com os nomes dos integrantes]
+# GuaranáBot - Guia Turístico e Logístico de Maués
+# Dupla: [Seu Nome] e [Nome da Dupla]
 
 ## Cenário
-Estudantes da disciplina Planejamento de Assistentes em IA precisam revisar os conceitos das aulas e acompanhar as etapas e datas do projeto integrador.
+Atendimento a visitantes, turistas e moradores locais em Maués (AM) que buscam informações sobre horários de barcos/lanchas, pontos turísticos (como praias, fábricas de guaraná e o Museu) e eventos locais (como a Festa do Guaraná). Atualmente, essas informações ficam espalhadas em grupos de mensagens, panfletos ou dependem de atendimento presencial em horários comerciais.
 
 ## Público-alvo
-Estudantes do Curso Técnico em Inteligência Artificial do CETAM Maués que estão planejando e desenvolvendo um assistente como atividade da disciplina.
+Turistas que visitam a cidade pela primeira vez, moradores que precisam confirmar horários de transporte fluvial e comerciantes locais que desejam divulgar serviços básicos.
 
 ## Necessidade
-Os estudantes precisam de um apoio simples para encontrar explicações introdutórias sobre assistentes em IA e entender como começar a proposta do projeto, sem depender de procurar essas orientações em vários materiais.
+Centralizar e agilizar o acesso a informações confiáveis e atualizadas sobre transporte, hospedagem, alimentação e atrações turísticas, reduzindo filas em portos/centros de informação e evitando desencontros de horários.
 
 ## Objetivo do assistente
-Responder dúvidas básicas sobre os conteúdos e entregas da disciplina e orientar cada dupla a organizar a proposta inicial do próprio assistente.
+Responder dúvidas frequentes em linguagem natural, recomendar roteiros turísticos personalizados conforme o tempo de estadia do usuário e informar horários de saída/chegada de embarcações e contatos úteis da cidade.
 
-## Tipo: assistente
-Assistente conversacional de estudos. O protótipo atual responde com base em regras e conteúdo preparado para a disciplina; ele não executa ações externas nem substitui a orientação do professor.
+## Tipo: Assistente Cognitivo (com automação conversacional via RAG)

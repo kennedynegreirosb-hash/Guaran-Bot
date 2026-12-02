@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>GuaranáBot | Turismo e logística em Maués</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Informações do assistente">
+      <div class="brand"><span class="brand-mark">G</span><span>Guaraná<span class="brand-light">Bot</span></span></div>
+      <div class="course-card">
+        <span class="eyebrow">TURISMO E LOGÍSTICA FLUVIAL</span>
+        <h1>Conheça Maués com mais informação.</h1>
+        <p>Um protótipo de assistente para visitantes, moradores e serviços locais.</p>
+      </div>
+      <div class="side-section">
+        <span class="eyebrow">COMO POSSO AJUDAR</span>
+        <ul>
+          <li><span class="side-icon">◇</span> Transporte fluvial</li>
+          <li><span class="side-icon">▦</span> Roteiros e atrações</li>
+          <li><span class="side-icon">↗</span> Hospedagem e serviços</li>
+        </ul>
+      </div>
+      <div class="privacy-note"><span class="privacy-dot"></span><span>Protótipo local. Horários e contatos locais precisam de validação.</span></div>
+    </aside>
+
+    <section class="chat-panel" aria-label="Conversa com o assistente">
+      <header class="topbar">
+        <div class="assistant-id"><div class="avatar">G</div><div><strong>GuaranáBot</strong><span><i class="online-dot"></i> Guia preliminar de Maués</span></div></div>
+        <div class="header-actions">
+          <div class="mode-tabs" role="tablist" aria-label="Área de trabalho">
+            <button class="mode-tab active" id="chat-tab" type="button" role="tab" aria-selected="true">Conversar</button>
+            <button class="mode-tab" id="builder-tab" type="button" role="tab" aria-selected="false">Montar projeto</button>
+          </div>
+          <button class="clear-button" id="clear-chat" type="button" title="Limpar conversa">Nova conversa <span>＋</span></button>
+        </div>
+      </header>
+      <div id="chat-view" class="view-panel">
+      <div class="messages" id="messages" aria-live="polite" aria-label="Mensagens">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol">✳</div>
+          <span class="eyebrow">OLÁ, BEM-VINDE A MAUÉS</span>
+          <h2>Vamos explorar<br><em>Maués?</em></h2>
+          <p>Posso ajudar com ideias de roteiro, transporte e serviços. Horários e estabelecimentos locais precisam ser confirmados em fontes atualizadas.</p>
+          <div class="suggestions">
+            <button type="button" data-prompt="Que horas sai o barco para Manaus?">Consultar barco para Manaus <span>↗</span></button>
+            <button type="button" data-prompt="O que fazer em Maués em 2 dias?">Ideias para roteiro de 2 dias <span>↗</span></button>
+            <button type="button" data-prompt="Onde posso comer ou me hospedar?">Comer e se hospedar <span>↗</span></button>
+            <button type="button" data-prompt="Preciso de ajuda de emergência">Serviços de emergência <span>↗</span></button>
+          </div>
+        </div>
+      </div>
+      <form class="composer" id="chat-form">
+        <label class="sr-only" for="message-input">Escreva sua pergunta</label>
+        <textarea id="message-input" rows="1" placeholder="Escreva sua pergunta..." maxlength="600" required></textarea>
+        <button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button>
+        <div class="composer-hint">Não invento horários, preços ou contatos locais. Confirme informações antes de viajar.</div>
+      </form>
+      </div>
+      <section id="builder-view" class="builder-view" aria-labelledby="builder-title" hidden>
+        <div class="builder-heading">
+          <span class="eyebrow">DESAFIO 01 · ENTREGA 07/12</span>
+          <h2 id="builder-title">Prepare a proposta do <em>GuaranáBot.</em></h2>
+          <p>Revise os tópicos da Etapa 1 e baixe a proposta em Markdown. Preencha apenas os nomes da dupla.</p>
+        </div>
+        <form id="blueprint-form" class="blueprint-form">
+          <input type="hidden" name="name" value="GuaranáBot - Guia Turístico e Logístico de Maués">
+          <div class="form-grid">
+            <label>Integrantes da dupla<input name="team" placeholder="Seu Nome e Nome da Dupla" maxlength="120"></label>
+            <label class="full-field">Cenário <span>Onde o problema acontece?</span><textarea name="scenario" rows="4" required maxlength="800">Atendimento a visitantes, turistas e moradores locais em Maués (AM) que buscam informações sobre horários de barcos/lanchas, pontos turísticos (como praias, fábricas de guaraná e o Museu) e eventos locais (como a Festa do Guaraná). Atualmente, essas informações ficam espalhadas em grupos de mensagens, panfletos ou dependem de atendimento presencial em horários comerciais.</textarea></label>
+            <label>Público-alvo <span>Quem vai usar?</span><textarea name="audience" rows="3" required maxlength="500">Turistas que visitam a cidade pela primeira vez, moradores que precisam confirmar horários de transporte fluvial e comerciantes locais que desejam divulgar serviços básicos.</textarea></label>
+            <label>Necessidade <span>Qual dificuldade será resolvida?</span><textarea name="need" rows="3" required maxlength="600">Centralizar e agilizar o acesso a informações confiáveis e atualizadas sobre transporte, hospedagem, alimentação e atrações turísticas, reduzindo filas em portos/centros de informação e evitando desencontros de horários.</textarea></label>
+            <label class="full-field">Objetivo do assistente <span>O que ele fará para ajudar?</span><textarea name="goal" rows="3" required maxlength="600">Responder dúvidas frequentes em linguagem natural, recomendar roteiros turísticos personalizados conforme o tempo de estadia do usuário e informar horários de saída/chegada de embarcações e contatos úteis da cidade.</textarea></label>
+          </div>
+          <div class="builder-footer"><p>Confira horários e contatos em fontes oficiais antes de publicar a proposta.</p><button class="primary-button" type="submit">Gerar minha proposta <span>→</span></button></div>
+        </form>
+        <section class="blueprint-result" id="blueprint-result" hidden aria-live="polite">
+          <div class="result-heading"><div><span class="eyebrow">RASCUNHO DA DUPLA</span><h3>Blueprint gerado</h3></div><button class="download-button" id="download-blueprint" type="button">Baixar .md ↓</button></div>
+          <pre id="blueprint-preview"></pre>
+          <p class="result-note">Revise com sua dupla e confirme os requisitos com o professor antes da entrega.</p>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
