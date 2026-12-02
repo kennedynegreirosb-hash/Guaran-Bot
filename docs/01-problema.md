@@ -13,4 +13,5 @@ Centralizar e agilizar o acesso a informações confiáveis e atualizadas sobre 
 ## Objetivo do assistente
 Responder dúvidas frequentes em linguagem natural, recomendar roteiros turísticos personalizados conforme o tempo de estadia do usuário e informar horários de saída/chegada de embarcações e contatos úteis da cidade.
 
-## Tipo: Assistente Cognitivo (com automação conversacional via RAG)
+## Tipo: assistente
+Assistente cognitivo com automação conversacional via RAG.

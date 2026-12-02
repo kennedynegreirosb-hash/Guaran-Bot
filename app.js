@@ -98,7 +98,8 @@ blueprintForm.addEventListener('submit', event => {
     '## Público-alvo', markdownEscape(data.audience), '',
     '## Necessidade', markdownEscape(data.need), '',
     '## Objetivo do assistente', markdownEscape(data.goal), '',
-    '## Tipo: Assistente Cognitivo (com automação conversacional via RAG)'
+    '## Tipo: assistente',
+    'Assistente cognitivo com automação conversacional via RAG.'
   ].join('\n');
   preview.textContent = latestBlueprint;
   resultSection.hidden = false;
