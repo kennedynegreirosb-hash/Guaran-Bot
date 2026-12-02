@@ -1,9 +1,10 @@
 const guaranaBot = {
-  transport: "A tabela de horários fornecida pelo responsável pelo projeto é válida e permanece sem alterações. Diga a rota e o dia da semana para eu informar a embarcação e o horário. Para mais informações, use os telefones listados.",
   services: "Este protótipo ainda não tem uma lista atualizada de hotéis, pousadas ou restaurantes. Posso ajudar a comparar opções que você já encontrou. Confirme funcionamento, localização e preços diretamente com cada estabelecimento.",
   emergency: "Se houver emergência imediata: Polícia Militar 190; SAMU (urgência médica) 192; Corpo de Bombeiros 193. Informe sua localização e siga as instruções do atendente. Este protótipo não tem endereços ou contatos diretos de unidades locais.",
   human: "Este protótipo ainda não transfere a conversa para uma pessoa. Para informação local atualizada, procure o porto, o estabelecimento ou um serviço oficial de Maués. Um canal de atendimento humano pode ser adicionado em uma etapa futura.",
   fallback: "Posso ajudar com a tabela válida de barcos entre Maués e Manaus, ideias de roteiros, hospedagem, alimentação e serviços de emergência. Para consultar o barco, diga a rota e o dia da semana.",
+  culture: "Maués é conhecida como Terra do Guaraná. A Lei Estadual nº 4.294/2016 reconhece o guaraná produzido no município e suas lendas, mitos e costumes como patrimônio cultural material e imaterial do Amazonas. Posso falar sobre esse patrimônio e a Festa do Guaraná; para datas e programação do ano, consulte os canais oficiais.",
+  traditionalKnowledge: "Os saberes Sateré-Mawé são cultura viva. Para informações sobre práticas e cerimônias específicas, o GuaranáBot deve usar materiais autorizados pelas próprias comunidades e não transformar conhecimentos tradicionais em atração turística.",
   askDays: "Posso sugerir um roteiro preliminar. Quantos dias você ficará em Maués e quais atrações prefere? Os locais citados no projeto são praias, Museu, fábricas de guaraná e a Festa do Guaraná; horários e funcionamento ainda precisam ser confirmados."
 };
 
@@ -100,20 +101,35 @@ function tourismAnswer(query) {
   return `Para ${days} dias, distribua as atrações citadas na proposta — Museu, fábrica de guaraná e praias — com períodos livres para deslocamento e descanso. Se houver evento durante a visita, confirme a programação local. A disponibilidade, os horários, custos e transporte precisam ser verificados em fontes atualizadas.`;
 }
 
+function culturalAnswer(query) {
+  const has = (...words) => words.some(word => query.includes(word));
+  if (has('satare','mawe','ritual','tucandeira','sapo','cerimonia')) return guaranaBot.traditionalKnowledge;
+  return guaranaBot.culture;
+}
+
 function answerFor(input) {
   const q = input.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const has = (...words) => words.some(word => q.includes(word));
   // Intents: emergencia_servicos, falar_humano, consultar_transporte,
-  // onde_comer_dormir, roteiro_turistico and fallback.
+  // onde_comer_dormir, roteiro_turistico, cultura_local and fallback.
   if (has('emergencia','urgencia','hospital','delegacia','policia','bombeiro','acidente','socorro')) return guaranaBot.emergency;
   if (has('falar com','atendente','humano','pessoa','alguem')) return guaranaBot.human;
   const hasBothCities = q.includes('manaus') && q.includes('maues');
-  const hasTravelVerb = has('viajar','viagem','viajo','viajarei','embarcar','embarque','sair','saio','partir','partida','ir para','vou para');
-  const isDateFollowUp = Boolean(conversationContext.route) && (/\bdia\s+\d{1,2}\b/.test(q) || /\b\d{1,2}\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b/.test(q));
-  const isDayFollowUp = Boolean(conversationContext.route) && Object.keys(weekdayNames).some(day => q.includes(day));
-  if (has('barco','lancha','fluvial','embarcacao','porto','partida','manaus','transporte') || (hasBothCities && hasTravelVerb) || isDateFollowUp || isDayFollowUp) return transportAnswer(q);
-  if (has('comer','restaurante','alimentacao','hotel','pousada','hospedagem','dormir')) return guaranaBot.services;
-  if (has('roteiro','passeio','turismo','turistico','o que fazer','praia','museu','fabrica','guarana','festa','atracao')) return tourismAnswer(q);
+  const hasTravelVerb = has('viajar','viagem','viajo','viajarei','embarcar','embarque','sair','saio','partir','partida','ir para','vou para','vou de');
+  const explicitTransport = has('barco','lancha','fluvial','embarcacao','porto','partida','transporte','passagem','horario do barco','horario de barco');
+  const cultureTopic = has('guarana','cultura','cultural','patrimonio','satare','mawe','ritual','tucandeira','sapo','lenda','mito','costume','festa do guarana','origem do guarana');
+  const itineraryRequest = has('roteiro','passeio','turismo','o que fazer','visitar');
+  const serviceRequest = has('comer','restaurante','alimentacao','hotel','pousada','hospedagem','dormir');
+  const mentionsWeekday = Object.keys(weekdayNames).some(day => q.includes(day));
+  const routeStatement = hasBothCities && (hasTravelVerb || has('horario','rota','sair') || mentionsWeekday);
+  const contextualTrip = Boolean(conversationContext.route) && hasTravelVerb && (q.includes('manaus') || q.includes('maues'));
+  const isDateFollowUp = Boolean(conversationContext.route) && (/\bdia\s+\d{1,2}\b/.test(q) || /\b\d{1,2}\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b/.test(q)) && !cultureTopic && !itineraryRequest && !serviceRequest;
+  const isDayFollowUp = Boolean(conversationContext.route) && mentionsWeekday && q.trim().split(/\s+/).length <= 6 && !cultureTopic && !itineraryRequest && !serviceRequest;
+  if (explicitTransport || routeStatement || contextualTrip || isDateFollowUp || isDayFollowUp) return transportAnswer(q);
+  if (cultureTopic && !itineraryRequest) return culturalAnswer(q);
+  if (serviceRequest) return guaranaBot.services;
+  if (itineraryRequest || has('turistico','praia','museu','fabrica','atracao')) return tourismAnswer(q);
+  if (has('maues','guarana','terra do guarana')) return culturalAnswer(q);
   return guaranaBot.fallback;
 }
 
@@ -126,6 +142,7 @@ const voiceOutputButton = document.querySelector('#voice-output');
 const voiceStatus = document.querySelector('#voice-status');
 let readResponsesAloud = false;
 let availableSpeechVoices = [];
+let latestAssistantResponse = '';
 
 function refreshSpeechVoices() {
   if ('speechSynthesis' in window) availableSpeechVoices = window.speechSynthesis.getVoices();
@@ -145,7 +162,10 @@ function addMessage(text, from) {
   const bubble = document.createElement('div');
   bubble.className = 'bubble'; bubble.textContent = text;
   row.append(bubble); messages.append(row); messages.scrollTop = messages.scrollHeight;
-  if (from === 'assistant' && readResponsesAloud) speakResponse(text);
+  if (from === 'assistant') {
+    latestAssistantResponse = text;
+    if (readResponsesAloud) speakResponse(text);
+  }
 }
 
 function speakResponse(text) {
@@ -259,6 +279,7 @@ voiceOutputButton.addEventListener('click', () => {
   voiceOutputButton.setAttribute('aria-pressed', String(readResponsesAloud));
   voiceOutputButton.setAttribute('aria-label', readResponsesAloud ? 'Desativar leitura das respostas' : 'Ativar leitura das respostas');
   voiceStatus.textContent = readResponsesAloud ? 'Leitura em voz alta ativada.' : 'Leitura em voz alta desativada.';
+  if (readResponsesAloud && latestAssistantResponse) speakResponse(latestAssistantResponse);
   if (!readResponsesAloud) window.speechSynthesis.cancel();
 });
 

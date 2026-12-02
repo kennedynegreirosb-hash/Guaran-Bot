@@ -1,9 +1,0 @@
-.composer{padding:11px 122px 54px 16px}
-.composer-actions{position:absolute;right:12px;top:11px;display:flex;align-items:center;gap:5px}
-.voice-button,.send-button{display:grid;place-items:center;width:31px;height:31px;border:0;border-radius:9px;cursor:pointer}
-.voice-button{background:#f1f0f8;color:#625b83;font-size:15px}
-.voice-button:hover{background:#e8e5ff}
-.voice-button.active{background:#e5e1ff;color:#5144c4;box-shadow:0 0 0 2px #c9c2ff}
-.send-button{position:static;flex:none}
-.voice-status{position:absolute;left:16px;right:12px;bottom:23px;font-size:9px;line-height:1.35;color:#6859d9}
-.voice-status:empty{display:none}

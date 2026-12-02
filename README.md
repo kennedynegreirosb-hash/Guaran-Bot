@@ -9,6 +9,7 @@ Abra `index.html` em um navegador atualizado. O protótipo roda localmente e nã
 ## O que o protótipo faz
 
 - Reconhece intents iniciais de transporte fluvial, roteiro turístico, hospedagem/alimentação, emergência e atendimento humano.
+- Responde sobre a importância cultural do guaraná em Maués com referência à legislação estadual.
 - Recebe perguntas por voz em português do Brasil nos navegadores compatíveis e pode ler as respostas em voz alta.
 - Consulta a tabela validada pelo estudante para os trechos Maués–Manaus e Manaus–Maués, por dia da semana.
 - Reconhece perguntas escritas como “segunda vou viajar de Manaus para Maués” e mantém rota e dia durante a conversa para entender perguntas seguintes.
@@ -33,6 +34,11 @@ Toque no microfone para falar a pergunta; o navegador solicitará permissão de 
 - `docs/01-problema.md` — proposta da Etapa 1, na estrutura solicitada.
 - `docs/02-blueprint.md` — persona, intents, fluxo, fontes necessárias, plataforma e cuidados para o Desafio 01.
 - `docs/horarios-fluviais.md` — tabela de embarcações validada pelo estudante.
+- `docs/referencias-culturais.md` — referência oficial e princípios visuais respeitosos.
+
+## Identidade visual
+
+A interface combina tons de folha, fruto, polpa, semente e rio em uma ilustração botânica própria. Ela evita usar grafismos ou imagens cerimoniais sem autorização.
 
 ## Próximas etapas
 

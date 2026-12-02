@@ -18,6 +18,7 @@
 | `onde_comer_dormir` | “Onde posso comer ou me hospedar?” | Consultar uma lista local atualizada; sem ela, não inventar estabelecimentos e oferecer ajuda para comparar opções fornecidas pelo usuário. |
 | `emergencia_servicos` | “Preciso de ajuda de emergência.” | Informar os números nacionais confirmados e deixar claro que endereços e contatos diretos de serviços locais ainda não estão cadastrados. |
 | `falar_humano` | “Quero falar com uma pessoa.” | Informar que a transferência ainda não existe no protótipo e indicar atendimento local/contato oficial a ser cadastrado. |
+| `cultura_local` | “Qual a importância do guaraná para Maués?” | Responder com informação cultural documentada; encaminhar datas de eventos e conteúdos específicos a fontes oficiais ou autorizadas. |
 | `fallback` | Pedido fora do escopo | Explicar o limite e oferecer os temas que o assistente atende. |
 
 ## Fluxo principal
@@ -44,6 +45,10 @@ O protótipo contém em `horarios-fluviais.md` a tabela fornecida pelo autor do 
 O protótipo informa os números nacionais: Polícia Militar **190**, SAMU **192** e Corpo de Bombeiros **193**. Endereços e telefones diretos de unidades em Maués precisam ser verificados e adicionados separadamente.
 
 Fonte oficial para os números: [Ministério das Comunicações — números de emergência](https://www.gov.br/mcom/pt-br/noticias/2026/setembro/emergencia-voce-sabe-para-quem-ligar-quando-precisa-de-ajuda/). Para o SAMU, consulte também [Ministério da Saúde — SAMU 192](https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192).
+
+## Cultura local
+
+O chat pode explicar que o guaraná produzido em Maués e suas lendas, mitos e costumes são reconhecidos como patrimônio cultural do Amazonas pela Lei Estadual nº 4.294/2016. Para detalhes sobre conhecimentos ou cerimônias Sateré-Mawé, usar apenas fontes autorizadas pelas comunidades. A direção visual botânica está descrita em `referencias-culturais.md`.
 
 ## Plataforma e evolução
 

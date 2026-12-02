@@ -3,26 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#163d2b">
   <title>GuaranáBot | Turismo e logística em Maués</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="voice.css">
 </head>
 <body>
   <main class="app-shell">
     <aside class="sidebar" aria-label="Informações do assistente">
-      <div class="brand"><span class="brand-mark">G</span><span>Guaraná<span class="brand-light">Bot</span></span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M19 16C12 7 7 9 7 9c1 8 5 11 12 11M21 15c4-10 12-9 12-9 0 8-5 12-12 13"/><path class="brand-stem" d="M19 14c1 6 2 10 1 16"/><circle cx="15" cy="25" r="5"/><circle cx="25" cy="25" r="5"/><circle cx="20" cy="31" r="5"/><circle class="brand-seed" cx="15" cy="25" r="1.6"/><circle class="brand-seed" cx="25" cy="25" r="1.6"/><circle class="brand-seed" cx="20" cy="31" r="1.6"/></svg></span><span>Guaraná<span class="brand-light">Bot</span></span></div>
       <div class="course-card">
-        <span class="eyebrow">TURISMO E LOGÍSTICA FLUVIAL</span>
-        <h1>Conheça Maués com mais informação.</h1>
-        <p>Um protótipo de assistente para visitantes, moradores e serviços locais.</p>
+        <span class="eyebrow">TERRA DO GUARANÁ</span>
+        <h1>Maués, Amazonas</h1>
+        <p>Cultura do guaraná, caminhos do rio e informação para quem vive ou visita a cidade.</p>
       </div>
       <div class="side-section">
         <span class="eyebrow">COMO POSSO AJUDAR</span>
         <ul>
-          <li><span class="side-icon">◇</span> Transporte fluvial</li>
-          <li><span class="side-icon">▦</span> Roteiros e atrações</li>
-          <li><span class="side-icon">↗</span> Hospedagem e serviços</li>
+          <li><span class="side-icon">◉</span> Barcos e rotas do rio</li>
+          <li><span class="side-icon">✿</span> Guaraná e cultura local</li>
+          <li><span class="side-icon">⌂</span> Roteiros e serviços</li>
         </ul>
       </div>
       <div class="privacy-note"><span class="privacy-dot"></span><span>Tabela de embarcações validada pelo responsável pelo projeto. Telefones para mais informações.</span></div>
@@ -30,7 +29,7 @@
 
     <section class="chat-panel" aria-label="Conversa com o assistente">
       <header class="topbar">
-        <div class="assistant-id"><div class="avatar">G</div><div><strong>GuaranáBot</strong><span><i class="online-dot"></i> Tabela de embarcações validada</span></div></div>
+        <div class="assistant-id"><div class="avatar">G</div><div><strong>GuaranáBot</strong><span><i class="online-dot"></i> Guia de Maués · Terra do Guaraná</span></div></div>
         <div class="header-actions">
           <div class="mode-tabs" role="tablist" aria-label="Área de trabalho">
             <button class="mode-tab active" id="chat-tab" type="button" role="tab" aria-selected="true">Conversar</button>
@@ -42,14 +41,33 @@
       <div id="chat-view" class="view-panel">
       <div class="messages" id="messages" aria-live="polite" aria-label="Mensagens">
         <div class="welcome" id="welcome">
-          <div class="welcome-symbol">✳</div>
-          <span class="eyebrow">OLÁ, BEM-VINDE A MAUÉS</span>
-          <h2>Vamos explorar<br><em>Maués?</em></h2>
-          <p>Posso ajudar com horários de embarcações, ideias de roteiro e serviços. Para mais informações sobre as partidas, use os telefones listados.</p>
+          <div class="welcome-hero">
+            <div class="welcome-copy">
+              <span class="eyebrow">OLÁ, BEM-VINDO A MAUÉS</span>
+              <h2>Raízes fortes.<br><em>Fruto único.</em></h2>
+              <p>Um guia de Maués para descobrir a cultura do guaraná, planejar caminhos pelo rio e encontrar informações úteis.</p>
+              <div class="hero-tags"><span>Terra do Guaraná</span><span>Amazonas</span></div>
+            </div>
+            <svg class="guarana-art" viewBox="0 0 330 250" role="img" aria-label="Ilustração de folhas e frutos de guaraná sobre o rio">
+              <path class="river-shape" d="M0 205c55-27 93-22 137 0s84 28 193-5v50H0z"/>
+              <path class="river-line" d="M5 220c47-18 83-14 125 5s85 22 190-7"/>
+              <path class="branch" d="M143 193c11-42 24-83 39-130"/>
+              <path class="leaf leaf-one" d="M175 106C128 91 117 56 119 42c33 2 57 18 62 55z"/>
+              <path class="leaf leaf-two" d="M186 82c5-39 37-58 59-56-2 30-20 51-55 68z"/>
+              <path class="leaf leaf-three" d="M164 142c-43-7-61-31-64-47 32-3 56 8 73 34z"/>
+              <path class="leaf-vein" d="M124 48c20 15 37 31 51 48M237 34c-19 17-32 31-46 51M105 102c23 8 43 17 62 28"/>
+              <path class="fruit-stem" d="M177 119c14 12 21 26 27 45m-27-34c-18 5-30 16-39 31m54-17c20 0 34 7 46 19"/>
+              <g class="fruit"><circle cx="142" cy="171" r="19"/><path class="fruit-open" d="M128 166c5-12 21-14 28-3 6 9 1 21-9 25-12 5-24-7-19-22z"/><circle class="fruit-seed" cx="143" cy="174" r="5"/></g>
+              <g class="fruit"><circle cx="205" cy="174" r="20"/><path class="fruit-open" d="M191 169c5-12 21-14 28-3 6 9 1 21-9 25-12 5-24-7-19-22z"/><circle class="fruit-seed" cx="206" cy="177" r="5"/></g>
+              <g class="fruit"><circle cx="244" cy="194" r="18"/><path class="fruit-open" d="M231 189c5-11 19-13 26-3 5 8 1 19-8 23-11 4-22-7-18-20z"/><circle class="fruit-seed" cx="245" cy="196" r="4.5"/></g>
+              <circle class="art-spark" cx="87" cy="68" r="3"/><circle class="art-spark" cx="267" cy="88" r="4"/><circle class="art-spark" cx="90" cy="159" r="2.5"/>
+            </svg>
+          </div>
+          <div class="heritage-note"><span class="heritage-mark">✦</span><p><strong>O guaraná faz parte da identidade de Maués.</strong><br><span>Explore o território com respeito à cultura e aos saberes locais.</span></p></div>
           <div class="suggestions">
-            <button type="button" data-prompt="Que horas sai o barco para Manaus?">Consultar barco para Manaus <span>↗</span></button>
-            <button type="button" data-prompt="O que fazer em Maués em 2 dias?">Ideias para roteiro de 2 dias <span>↗</span></button>
-            <button type="button" data-prompt="Onde posso comer ou me hospedar?">Comer e se hospedar <span>↗</span></button>
+            <button type="button" data-prompt="Vou viajar de Manaus para Maués na segunda-feira. Qual embarcação sai e que horas?">Barco Manaus → Maués <span>↗</span></button>
+            <button type="button" data-prompt="O que fazer em Maués em 2 dias?">Roteiro de 2 dias <span>↗</span></button>
+            <button type="button" data-prompt="Qual a importância do guaraná para Maués?">Cultura do guaraná <span>↗</span></button>
             <button type="button" data-prompt="Preciso de ajuda de emergência">Serviços de emergência <span>↗</span></button>
           </div>
         </div>
