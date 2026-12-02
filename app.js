@@ -1,8 +1,8 @@
 const guaranaBot = {
-  transport: "A tabela de horários fornecida pela dupla é válida e permanece sem alterações. Diga a rota e o dia da semana para eu informar a embarcação e o horário. Para mais informações, use os telefones listados.",
+  transport: "A tabela de horários fornecida pelo responsável pelo projeto é válida e permanece sem alterações. Diga a rota e o dia da semana para eu informar a embarcação e o horário. Para mais informações, use os telefones listados.",
   services: "Este protótipo ainda não tem uma lista atualizada de hotéis, pousadas ou restaurantes. Posso ajudar a comparar opções que você já encontrou. Confirme funcionamento, localização e preços diretamente com cada estabelecimento.",
   emergency: "Se houver emergência imediata: Polícia Militar 190; SAMU (urgência médica) 192; Corpo de Bombeiros 193. Informe sua localização e siga as instruções do atendente. Este protótipo não tem endereços ou contatos diretos de unidades locais.",
-  human: "Este protótipo ainda não transfere a conversa para uma pessoa. Para informação local atualizada, procure o porto, o estabelecimento ou um serviço oficial de Maués. A equipe do projeto pode adicionar um canal humano depois.",
+  human: "Este protótipo ainda não transfere a conversa para uma pessoa. Para informação local atualizada, procure o porto, o estabelecimento ou um serviço oficial de Maués. Um canal de atendimento humano pode ser adicionado em uma etapa futura.",
   fallback: "Posso ajudar com a tabela válida de barcos entre Maués e Manaus, ideias de roteiros, hospedagem, alimentação e serviços de emergência. Para consultar o barco, diga a rota e o dia da semana.",
   askDays: "Posso sugerir um roteiro preliminar. Quantos dias você ficará em Maués e quais atrações prefere? Os locais citados no projeto são praias, Museu, fábricas de guaraná e a Festa do Guaraná; horários e funcionamento ainda precisam ser confirmados."
 };
@@ -126,13 +126,13 @@ const blueprintForm = document.querySelector('#blueprint-form');
 const resultSection = document.querySelector('#blueprint-result');
 const preview = document.querySelector('#blueprint-preview');
 let latestBlueprint = '';
-function markdownEscape(value) { return value.trim() || 'A definir pela dupla'; }
+function markdownEscape(value) { return value.trim() || 'A definir pelo estudante'; }
 blueprintForm.addEventListener('submit', event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(blueprintForm).entries());
   latestBlueprint = [
     markdownEscape(data.name),
-    `# Dupla: ${data.team.replace(/[\r\n]+/g, ' ').trim() || '[Seu Nome] e [Nome da Dupla]'}`,
+    `# Autor: ${data.author.replace(/[\r\n]+/g, ' ').trim() || '[Seu Nome]'}`,
     '',
     '## Cenário', markdownEscape(data.scenario), '',
     '## Público-alvo', markdownEscape(data.audience), '',

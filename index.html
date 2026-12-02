@@ -24,7 +24,7 @@
           <li><span class="side-icon">↗</span> Hospedagem e serviços</li>
         </ul>
       </div>
-      <div class="privacy-note"><span class="privacy-dot"></span><span>Tabela de embarcações validada pela dupla. Telefones para mais informações.</span></div>
+      <div class="privacy-note"><span class="privacy-dot"></span><span>Tabela de embarcações validada pelo responsável pelo projeto. Telefones para mais informações.</span></div>
     </aside>
 
     <section class="chat-panel" aria-label="Conversa com o assistente">
@@ -57,19 +57,19 @@
         <label class="sr-only" for="message-input">Escreva sua pergunta</label>
         <textarea id="message-input" rows="1" placeholder="Escreva sua pergunta..." maxlength="600" required></textarea>
         <button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button>
-        <div class="composer-hint">Tabela validada pela dupla. Para mais informações, ligue para a embarcação.</div>
+        <div class="composer-hint">Tabela validada pelo responsável pelo projeto. Para mais informações, ligue para a embarcação.</div>
       </form>
       </div>
       <section id="builder-view" class="builder-view" aria-labelledby="builder-title" hidden>
         <div class="builder-heading">
           <span class="eyebrow">DESAFIO 01 · ENTREGA 07/12</span>
           <h2 id="builder-title">Prepare a proposta do <em>GuaranáBot.</em></h2>
-          <p>Revise os tópicos da Etapa 1 e baixe a proposta em Markdown. Preencha apenas os nomes da dupla.</p>
+          <p>Revise os tópicos da Etapa 1 e baixe a proposta em Markdown. Preencha apenas seu nome.</p>
         </div>
         <form id="blueprint-form" class="blueprint-form">
           <input type="hidden" name="name" value="GuaranáBot - Guia Turístico e Logístico de Maués">
           <div class="form-grid">
-            <label>Integrantes da dupla<input name="team" placeholder="Seu Nome e Nome da Dupla" maxlength="120"></label>
+            <label>Seu nome<input name="author" value="Kennedy Brandão" placeholder="Seu nome" maxlength="120"></label>
             <label class="full-field">Cenário <span>Onde o problema acontece?</span><textarea name="scenario" rows="4" required maxlength="800">Atendimento a visitantes, turistas e moradores locais em Maués (AM) que buscam informações sobre horários de barcos/lanchas, pontos turísticos (como praias, fábricas de guaraná e o Museu) e eventos locais (como a Festa do Guaraná). Atualmente, essas informações ficam espalhadas em grupos de mensagens, panfletos ou dependem de atendimento presencial em horários comerciais.</textarea></label>
             <label>Público-alvo <span>Quem vai usar?</span><textarea name="audience" rows="3" required maxlength="500">Turistas que visitam a cidade pela primeira vez, moradores que precisam confirmar horários de transporte fluvial e comerciantes locais que desejam divulgar serviços básicos.</textarea></label>
             <label>Necessidade <span>Qual dificuldade será resolvida?</span><textarea name="need" rows="3" required maxlength="600">Centralizar e agilizar o acesso a informações confiáveis e atualizadas sobre transporte, hospedagem, alimentação e atrações turísticas, reduzindo filas em portos/centros de informação e evitando desencontros de horários.</textarea></label>
@@ -78,9 +78,9 @@
           <div class="builder-footer"><p>Use os contatos da tabela para obter informações adicionais sobre as partidas.</p><button class="primary-button" type="submit">Gerar minha proposta <span>→</span></button></div>
         </form>
         <section class="blueprint-result" id="blueprint-result" hidden aria-live="polite">
-          <div class="result-heading"><div><span class="eyebrow">RASCUNHO DA DUPLA</span><h3>Blueprint gerado</h3></div><button class="download-button" id="download-blueprint" type="button">Baixar .md ↓</button></div>
+          <div class="result-heading"><div><span class="eyebrow">PROPOSTA INDIVIDUAL</span><h3>Blueprint gerado</h3></div><button class="download-button" id="download-blueprint" type="button">Baixar .md ↓</button></div>
           <pre id="blueprint-preview"></pre>
-          <p class="result-note">Revise com sua dupla e confirme os requisitos com o professor antes da entrega.</p>
+          <p class="result-note">Revise a proposta e confirme os requisitos com o professor antes da entrega.</p>
         </section>
       </section>
     </section>

@@ -26,4 +26,4 @@
 
 ## Origem e validade
 
-Tabela fornecida pela dupla e confirmada por ela como válida e sem alterações. Para mais informações, entre em contato pelos telefones das embarcações listados acima. Esta tabela é conteúdo local do protótipo; não é uma integração em tempo real.
+Tabela fornecida pelo estudante responsável pelo projeto e confirmada como válida e sem alterações. Para mais informações, entre em contato pelos telefones das embarcações listados acima. Esta tabela é conteúdo local do protótipo; não é uma integração em tempo real.

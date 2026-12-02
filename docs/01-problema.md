@@ -1,5 +1,5 @@
 # GuaranáBot - Guia Turístico e Logístico de Maués
-# Dupla: [Seu Nome] e [Nome da Dupla]
+# Autor: Kennedy Brandão
 
 ## Cenário
 Atendimento a visitantes, turistas e moradores locais em Maués (AM) que buscam informações sobre horários de barcos/lanchas, pontos turísticos (como praias, fábricas de guaraná e o Museu) e eventos locais (como a Festa do Guaraná). Atualmente, essas informações ficam espalhadas em grupos de mensagens, panfletos ou dependem de atendimento presencial em horários comerciais.

@@ -6,7 +6,7 @@
 
 - **Nome:** GuaranáBot (Curumim pode ser usado como nome da persona).
 - **Tom:** acolhedor, prestativo e claro, com expressões regionais leves e compreensíveis para quem visita a cidade.
-- **Limite:** usar a tabela de barcos validada pela dupla; não inventar preços, disponibilidade de atrações ou contatos locais que não estejam cadastrados.
+- **Limite:** usar a tabela de barcos validada pelo autor do projeto; não inventar preços, disponibilidade de atrações ou contatos locais que não estejam cadastrados.
 
 ## Intents iniciais
 
@@ -35,7 +35,7 @@
 - Lista autorizada e atualizada de hospedagem, alimentação e serviços úteis.
 - Endereços e canais locais de serviços de saúde, segurança e atendimento ao visitante.
 
-O protótipo contém em `horarios-fluviais.md` a tabela fornecida pela dupla, que confirmou ser válida e não mudar. Os telefones estão disponíveis para informações adicionais. Ainda não há cadastro local de estabelecimentos, atrações ou contatos diretos de serviços.
+O protótipo contém em `horarios-fluviais.md` a tabela fornecida pelo autor do projeto, que confirmou ser válida e não mudar. Os telefones estão disponíveis para informações adicionais. Ainda não há cadastro local de estabelecimentos, atrações ou contatos diretos de serviços.
 
 ## Emergências
 
