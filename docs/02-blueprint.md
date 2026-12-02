@@ -12,7 +12,7 @@
 
 | Intent | Exemplo | Comportamento esperado |
 | --- | --- | --- |
-| `consultar_transporte` | “Que horas sai o barco para Manaus?” | Consultar documento oficial atualizado; se não houver dado ou data, informar isso e orientar confirmação com a empresa ou no porto. |
+| `consultar_transporte` | “Que horas sai o barco para Manaus?” | Consultar a tabela de referência em `horarios-fluviais.md`; avisar que a imagem não informa a data de vigência e orientar confirmação com a embarcação. |
 | `roteiro_turistico` | “O que fazer em Maués em 2 dias?” | Perguntar duração e preferências, sugerir um roteiro preliminar e indicar que acesso e funcionamento devem ser confirmados. |
 | `onde_comer_dormir` | “Onde posso comer ou me hospedar?” | Consultar uma lista local atualizada; sem ela, não inventar estabelecimentos e oferecer ajuda para comparar opções fornecidas pelo usuário. |
 | `emergencia_servicos` | “Preciso de ajuda de emergência.” | Informar os números nacionais confirmados e deixar claro que endereços e contatos diretos de serviços locais ainda não estão cadastrados. |
@@ -35,7 +35,7 @@
 - Lista autorizada e atualizada de hospedagem, alimentação e serviços úteis.
 - Endereços e canais locais de serviços de saúde, segurança e atendimento ao visitante.
 
-Não há dados locais de transporte, estabelecimentos ou contatos carregados neste protótipo. Não publicar esse conteúdo como informação confirmada até obter fontes confiáveis.
+O protótipo contém uma transcrição dos horários e telefones exibidos na imagem fornecida pela dupla, em `horarios-fluviais.md`. A imagem não mostra a data de vigência, então esses dados são apenas uma referência a confirmar, não uma garantia de partida atual. Ainda não há cadastro local verificado de estabelecimentos, atrações ou contatos diretos de serviços.
 
 ## Emergências
 
@@ -48,7 +48,7 @@ Fonte oficial para os números: [Ministério das Comunicações — números de 
 - Para a atividade, avaliar Dify ou Botpress conforme as orientações da aula e os recursos disponíveis para a turma.
 - Adicionar documentos à base de conhecimento RAG apenas depois de verificar fonte, responsável e validade.
 - Configurar fallback e atendimento humano antes de divulgar o sistema ao público.
-- O protótipo local atual usa intents e respostas predefinidas. Ele ainda não está ligado ao Dify, Botpress, RAG, horários reais ou diretório de serviços.
+- O protótipo local atual usa intents, respostas predefinidas e a tabela de referência transcrita. Ele ainda não está ligado ao Dify, Botpress, RAG, a um serviço de horários ao vivo ou a um diretório local de serviços.
 
 ## Cuidados e validação
 

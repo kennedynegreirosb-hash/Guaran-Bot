@@ -1,11 +1,51 @@
 const guaranaBot = {
-  transport: "Ainda não há uma tabela de partidas validada neste protótipo. Não vou inventar horários. Confirme a saída com a empresa responsável ou no porto antes de viajar. Se você informar origem, destino e data, posso ajudar a organizar quais dados conferir. O sistema poderá responder com RAG quando a dupla adicionar documentos oficiais atualizados.",
+  transport: "Consigo consultar a tabela de referência recebida, mas a imagem não mostra a data de vigência. Confirme o horário e a embarcação pelo telefone listado antes de viajar.",
   services: "Este protótipo ainda não tem uma lista atualizada de hotéis, pousadas ou restaurantes. Posso ajudar a comparar opções que você já encontrou. Confirme funcionamento, localização e preços diretamente com cada estabelecimento.",
   emergency: "Se houver emergência imediata: Polícia Militar 190; SAMU (urgência médica) 192; Corpo de Bombeiros 193. Informe sua localização e siga as instruções do atendente. Este protótipo não tem endereços ou contatos diretos de unidades locais.",
   human: "Este protótipo ainda não transfere a conversa para uma pessoa. Para informação local atualizada, procure o porto, o estabelecimento ou um serviço oficial de Maués. A equipe do projeto pode adicionar um canal humano depois.",
-  fallback: "Posso ajudar com transporte fluvial, ideias de roteiros, hospedagem, alimentação e serviços de emergência. Horários de embarcação, disponibilidade de atrações, preços e contatos locais precisam ser confirmados em fontes atuais.",
+  fallback: "Posso ajudar com horários de referência de barcos entre Maués e Manaus, ideias de roteiros, hospedagem, alimentação e serviços de emergência. A tabela de barcos recebida não mostra data de vigência; confirme os dados antes de viajar.",
   askDays: "Posso sugerir um roteiro preliminar. Quantos dias você ficará em Maués e quais atrações prefere? Os locais citados no projeto são praias, Museu, fábricas de guaraná e a Festa do Guaraná; horários e funcionamento ainda precisam ser confirmados."
 };
+
+const sailingSchedule = {
+  mauesManaus: [
+    { day: 'segunda', vessel: 'F/B Almirante Dinelson - I', time: '12h', phones: ['(92) 99151-7907'] },
+    { day: 'terca', vessel: 'F/B Expresso PP', time: '12h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'quarta', vessel: 'F/B Estrela PP - III', time: '12h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'quinta', vessel: 'F/B Lady Cristina', time: '12h', phones: ['(92) 99116-9274', '(92) 99298-9191'] },
+    { day: 'sexta', vessel: 'F/B Estrela PP - II', time: '12h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'sabado', vessel: 'F/B Expresso PP', time: '12h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'domingo', vessel: 'F/B Estrela PP - IV', time: '12h', phones: ['(92) 99422-9763', '(92) 99520-3514'] }
+  ],
+  manausMaues: [
+    { day: 'segunda', vessel: 'F/B Lady Cristina', time: '17h', phones: ['(92) 99116-9274', '(92) 99298-9191'] },
+    { day: 'terca', vessel: 'F/B Estrela PP - II', time: '17h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'quarta', vessel: 'F/B Estrela PP - IV', time: '17h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'quinta', vessel: 'F/B Expresso PP', time: '17h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'sexta', vessel: 'F/B Almirante Dinelson - I', time: '18h', phones: ['(92) 99151-7907'] },
+    { day: 'sabado', vessel: 'F/B Estrela PP - III', time: '12h', phones: ['(92) 99422-9763', '(92) 99520-3514'] },
+    { day: 'domingo', vessel: 'F/B Expresso PP', time: '17h', phones: ['(92) 99422-9763', '(92) 99520-3514'] }
+  ]
+};
+
+const weekdayNames = {
+  segunda: 'segunda-feira', terca: 'terça-feira', quarta: 'quarta-feira',
+  quinta: 'quinta-feira', sexta: 'sexta-feira', sabado: 'sábado', domingo: 'domingo'
+};
+
+function transportAnswer(query) {
+  const reverse = query.includes('maues') && query.includes('manaus') && query.indexOf('manaus') < query.indexOf('maues');
+  const route = reverse ? sailingSchedule.manausMaues : sailingSchedule.mauesManaus;
+  const routeName = reverse ? 'Manaus → Maués' : 'Maués → Manaus';
+  const day = Object.keys(weekdayNames).find(name => query.includes(name));
+  if (!query.includes('manaus')) return 'Você quer viajar de Maués para Manaus ou de Manaus para Maués? Diga também o dia da semana para eu consultar a tabela.';
+  if (!day) {
+    if (reverse) return `Na tabela recebida, as saídas de ${routeName} aparecem às 17h de segunda a quinta e no domingo, às 18h na sexta e às 12h no sábado. Qual dia você pretende viajar? A imagem não informa a validade dos horários.`;
+    return `Na tabela recebida, a saída de ${routeName} aparece às 12h todos os dias. A embarcação e os telefones mudam conforme o dia. Qual dia você pretende viajar? A imagem não informa a validade dos horários.`;
+  }
+  const trip = route.find(item => item.day === day);
+  return `Tabela recebida — ${routeName}, ${weekdayNames[day]}: ${trip.vessel}, saída às ${trip.time}. Contato(s): ${trip.phones.join(' / ')}. A imagem não mostra a data de vigência; ligue para confirmar horário e disponibilidade antes de embarcar.`;
+}
 
 function tourismAnswer(query) {
   const dayMatch = query.match(/\b(\d{1,2})\s*dias?\b/);
@@ -23,7 +63,7 @@ function answerFor(input) {
   // onde_comer_dormir, roteiro_turistico and fallback.
   if (has('emergencia','urgencia','hospital','delegacia','policia','bombeiro','acidente','socorro')) return guaranaBot.emergency;
   if (has('falar com','atendente','humano','pessoa','alguem')) return guaranaBot.human;
-  if (has('barco','lancha','fluvial','embarcacao','porto','partida','manaus','transporte')) return guaranaBot.transport;
+  if (has('barco','lancha','fluvial','embarcacao','porto','partida','manaus','transporte')) return transportAnswer(q);
   if (has('comer','restaurante','alimentacao','hotel','pousada','hospedagem','dormir')) return guaranaBot.services;
   if (has('roteiro','passeio','turismo','turistico','o que fazer','praia','museu','fabrica','guarana','festa','atracao')) return tourismAnswer(q);
   return guaranaBot.fallback;
