@@ -26,4 +26,4 @@
 
 ## Origem e validade
 
-Transcrito da imagem compartilhada pela dupla em 02/12/2026. A imagem não exibe data de publicação ou período de vigência. Horários, embarcações e telefones podem mudar; confirme diretamente com a empresa antes de comprar passagem ou se deslocar ao porto. A tabela não é uma integração ao vivo nem uma garantia de partida.
+Tabela fornecida pela dupla e confirmada por ela como válida e sem alterações. Para mais informações, entre em contato pelos telefones das embarcações listados acima. Esta tabela é conteúdo local do protótipo; não é uma integração em tempo real.

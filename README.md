@@ -9,7 +9,7 @@ Abra `index.html` em um navegador atualizado. O protótipo roda localmente e nã
 ## O que o protótipo faz
 
 - Reconhece intents iniciais de transporte fluvial, roteiro turístico, hospedagem/alimentação, emergência e atendimento humano.
-- Consulta a tabela transcrita da imagem enviada para os trechos Maués–Manaus e Manaus–Maués, por dia da semana.
+- Consulta a tabela validada pela dupla para os trechos Maués–Manaus e Manaus–Maués, por dia da semana.
 - Sugere roteiros preliminares com os lugares citados na proposta e pergunta a duração da estadia.
 - Evita inventar horários de embarcação, nomes de estabelecimentos, preços ou contatos locais que ainda não foram verificados.
 - Apresenta números nacionais de emergência: Polícia Militar 190, SAMU 192 e Corpo de Bombeiros 193.
@@ -17,7 +17,7 @@ Abra `index.html` em um navegador atualizado. O protótipo roda localmente e nã
 
 ## Limites atuais
 
-Este é um protótipo offline baseado em regras e respostas predefinidas. **Ainda não usa RAG nem está conectado a dados ao vivo.** A tabela de barcos foi transcrita da imagem fornecida; ela não mostra data de vigência, portanto confirme partidas e telefones com as embarcações antes de viajar. Disponibilidade de atrações, preços, estabelecimentos e contatos de unidades locais também precisam ser verificados. Os números nacionais de emergência têm fonte oficial listada em `docs/02-blueprint.md`.
+Este é um protótipo offline baseado em regras e respostas predefinidas. **Ainda não usa RAG nem está conectado a dados ao vivo.** A dupla confirmou que a tabela de barcos é válida e não muda; os telefones nela servem para informações adicionais. Disponibilidade de atrações, preços, estabelecimentos e contatos de unidades locais ainda precisam ser verificados. Os números nacionais de emergência têm fonte oficial listada em `docs/02-blueprint.md`.
 
 O formulário só mantém os campos na página aberta. Ele não envia nem salva os dados automaticamente; use o botão de download para guardar a proposta.
 
@@ -25,7 +25,7 @@ O formulário só mantém os campos na página aberta. Ele não envia nem salva 
 
 - `docs/01-problema.md` — proposta da Etapa 1, na estrutura solicitada.
 - `docs/02-blueprint.md` — persona, intents, fluxo, fontes necessárias, plataforma e cuidados para o Desafio 01.
-- `docs/horarios-fluviais.md` — tabela transcrita e observação sobre a validade não informada.
+- `docs/horarios-fluviais.md` — tabela de embarcações validada pela dupla.
 
 ## Próximas etapas
 

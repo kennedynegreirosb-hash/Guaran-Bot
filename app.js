@@ -1,9 +1,9 @@
 const guaranaBot = {
-  transport: "Consigo consultar a tabela de referência recebida, mas a imagem não mostra a data de vigência. Confirme o horário e a embarcação pelo telefone listado antes de viajar.",
+  transport: "A tabela de horários fornecida pela dupla é válida e permanece sem alterações. Diga a rota e o dia da semana para eu informar a embarcação e o horário. Para mais informações, use os telefones listados.",
   services: "Este protótipo ainda não tem uma lista atualizada de hotéis, pousadas ou restaurantes. Posso ajudar a comparar opções que você já encontrou. Confirme funcionamento, localização e preços diretamente com cada estabelecimento.",
   emergency: "Se houver emergência imediata: Polícia Militar 190; SAMU (urgência médica) 192; Corpo de Bombeiros 193. Informe sua localização e siga as instruções do atendente. Este protótipo não tem endereços ou contatos diretos de unidades locais.",
   human: "Este protótipo ainda não transfere a conversa para uma pessoa. Para informação local atualizada, procure o porto, o estabelecimento ou um serviço oficial de Maués. A equipe do projeto pode adicionar um canal humano depois.",
-  fallback: "Posso ajudar com horários de referência de barcos entre Maués e Manaus, ideias de roteiros, hospedagem, alimentação e serviços de emergência. A tabela de barcos recebida não mostra data de vigência; confirme os dados antes de viajar.",
+  fallback: "Posso ajudar com a tabela válida de barcos entre Maués e Manaus, ideias de roteiros, hospedagem, alimentação e serviços de emergência. Para consultar o barco, diga a rota e o dia da semana.",
   askDays: "Posso sugerir um roteiro preliminar. Quantos dias você ficará em Maués e quais atrações prefere? Os locais citados no projeto são praias, Museu, fábricas de guaraná e a Festa do Guaraná; horários e funcionamento ainda precisam ser confirmados."
 };
 
@@ -40,11 +40,11 @@ function transportAnswer(query) {
   const day = Object.keys(weekdayNames).find(name => query.includes(name));
   if (!query.includes('manaus')) return 'Você quer viajar de Maués para Manaus ou de Manaus para Maués? Diga também o dia da semana para eu consultar a tabela.';
   if (!day) {
-    if (reverse) return `Na tabela recebida, as saídas de ${routeName} aparecem às 17h de segunda a quinta e no domingo, às 18h na sexta e às 12h no sábado. Qual dia você pretende viajar? A imagem não informa a validade dos horários.`;
-    return `Na tabela recebida, a saída de ${routeName} aparece às 12h todos os dias. A embarcação e os telefones mudam conforme o dia. Qual dia você pretende viajar? A imagem não informa a validade dos horários.`;
+    if (reverse) return `Segundo a tabela válida, as saídas de ${routeName} aparecem às 17h de segunda a quinta e no domingo, às 18h na sexta e às 12h no sábado. Qual dia você pretende viajar? Posso informar a embarcação e o telefone.`;
+    return `Segundo a tabela válida, a saída de ${routeName} aparece às 12h todos os dias. A embarcação e os telefones variam conforme o dia. Qual dia você pretende viajar? Posso informar os detalhes.`;
   }
   const trip = route.find(item => item.day === day);
-  return `Tabela recebida — ${routeName}, ${weekdayNames[day]}: ${trip.vessel}, saída às ${trip.time}. Contato(s): ${trip.phones.join(' / ')}. A imagem não mostra a data de vigência; ligue para confirmar horário e disponibilidade antes de embarcar.`;
+  return `Tabela válida — ${routeName}, ${weekdayNames[day]}: ${trip.vessel}, saída às ${trip.time}. Contato(s): ${trip.phones.join(' / ')}. Para mais informações, entre em contato pelos telefones da embarcação.`;
 }
 
 function tourismAnswer(query) {

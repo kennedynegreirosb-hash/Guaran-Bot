@@ -6,13 +6,13 @@
 
 - **Nome:** GuaranáBot (Curumim pode ser usado como nome da persona).
 - **Tom:** acolhedor, prestativo e claro, com expressões regionais leves e compreensíveis para quem visita a cidade.
-- **Limite:** não afirmar horários, preços, disponibilidade ou contatos locais sem uma fonte atual e validada.
+- **Limite:** usar a tabela de barcos validada pela dupla; não inventar preços, disponibilidade de atrações ou contatos locais que não estejam cadastrados.
 
 ## Intents iniciais
 
 | Intent | Exemplo | Comportamento esperado |
 | --- | --- | --- |
-| `consultar_transporte` | “Que horas sai o barco para Manaus?” | Consultar a tabela de referência em `horarios-fluviais.md`; avisar que a imagem não informa a data de vigência e orientar confirmação com a embarcação. |
+| `consultar_transporte` | “Que horas sai o barco para Manaus?” | Consultar a tabela validada em `horarios-fluviais.md` e exibir embarcação, horário e telefone para informações adicionais. |
 | `roteiro_turistico` | “O que fazer em Maués em 2 dias?” | Perguntar duração e preferências, sugerir um roteiro preliminar e indicar que acesso e funcionamento devem ser confirmados. |
 | `onde_comer_dormir` | “Onde posso comer ou me hospedar?” | Consultar uma lista local atualizada; sem ela, não inventar estabelecimentos e oferecer ajuda para comparar opções fornecidas pelo usuário. |
 | `emergencia_servicos` | “Preciso de ajuda de emergência.” | Informar os números nacionais confirmados e deixar claro que endereços e contatos diretos de serviços locais ainda não estão cadastrados. |
@@ -35,7 +35,7 @@
 - Lista autorizada e atualizada de hospedagem, alimentação e serviços úteis.
 - Endereços e canais locais de serviços de saúde, segurança e atendimento ao visitante.
 
-O protótipo contém uma transcrição dos horários e telefones exibidos na imagem fornecida pela dupla, em `horarios-fluviais.md`. A imagem não mostra a data de vigência, então esses dados são apenas uma referência a confirmar, não uma garantia de partida atual. Ainda não há cadastro local verificado de estabelecimentos, atrações ou contatos diretos de serviços.
+O protótipo contém em `horarios-fluviais.md` a tabela fornecida pela dupla, que confirmou ser válida e não mudar. Os telefones estão disponíveis para informações adicionais. Ainda não há cadastro local de estabelecimentos, atrações ou contatos diretos de serviços.
 
 ## Emergências
 
@@ -53,7 +53,7 @@ Fonte oficial para os números: [Ministério das Comunicações — números de 
 ## Cuidados e validação
 
 - Mostrar quando uma informação foi atualizada e de onde veio.
-- Pedir confirmação humana para dados de transporte sem validade explícita.
+- Usar os telefones listados na tabela para dúvidas e informações adicionais sobre as partidas.
 - Não recolher dados pessoais desnecessários nem publicar contatos sem autorização.
 - Testar com perguntas de turistas, moradores e comerciantes, incluindo casos sem resposta na base.
 - Revisar a exatidão das respostas de emergência e manter fontes oficiais acessíveis.
