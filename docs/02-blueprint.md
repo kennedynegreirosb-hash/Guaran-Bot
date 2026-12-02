@@ -21,11 +21,12 @@
 
 ## Fluxo principal
 
-1. Identificar a intenção e coletar só os dados necessários, por exemplo destino e data para transporte ou duração e interesses para um roteiro.
-2. Consultar uma base de documentos revisada e com fonte e data de atualização.
-3. Responder com as informações encontradas, sem completar lacunas por suposição.
-4. Se a base não trouxer a resposta, explicar o limite e encaminhar para confirmação humana/local.
-5. Permitir que a pessoa corrija a intenção ou peça atendimento humano.
+1. Identificar a intenção e coletar só os dados necessários, por exemplo destino e dia/data para transporte ou duração e interesses para um roteiro.
+2. Manter rota e dia informados durante a conversa atual para compreender perguntas de continuidade, como “e na segunda?”.
+3. Consultar uma base de documentos revisada e com fonte e data de atualização.
+4. Responder com as informações encontradas, sem completar lacunas por suposição.
+5. Se a base não trouxer a resposta, explicar o limite e encaminhar para confirmação humana/local.
+6. Permitir que o usuário corrija a intenção ou peça atendimento humano.
 
 ## Fontes necessárias para a base RAG
 

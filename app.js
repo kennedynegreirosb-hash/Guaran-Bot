@@ -32,15 +32,59 @@ const weekdayNames = {
   segunda: 'segunda-feira', terca: 'terça-feira', quarta: 'quarta-feira',
   quinta: 'quinta-feira', sexta: 'sexta-feira', sabado: 'sábado', domingo: 'domingo'
 };
+const monthIndices = {
+  janeiro: 0, fevereiro: 1, marco: 2, abril: 3, maio: 4, junho: 5,
+  julho: 6, agosto: 7, setembro: 8, outubro: 9, novembro: 10, dezembro: 11
+};
+const weekdaysByIndex = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+
+const conversationContext = { route: null, day: null };
+
+function routeFromQuery(query) {
+  const hasManaus = query.includes('manaus');
+  const hasMaues = query.includes('maues');
+  if (hasManaus && hasMaues) {
+    const fromManaus = /(?:de|saindo de)\s+manaus/.test(query) || /manaus\s*(?:-|para|ate)\s*maues/.test(query);
+    const fromMaues = /(?:de|saindo de)\s+maues/.test(query) || /maues\s*(?:-|para|ate)\s*manaus/.test(query);
+    if (fromManaus) return 'manausMaues';
+    if (fromMaues) return 'mauesManaus';
+    return query.indexOf('manaus') < query.indexOf('maues') ? 'manausMaues' : 'mauesManaus';
+  }
+  if (query.includes('para manaus') || query.includes('ate manaus')) return 'mauesManaus';
+  if (query.includes('para maues') || query.includes('ate maues')) {
+    return conversationContext.route === 'manausMaues' ? 'manausMaues' : null;
+  }
+  if (query.includes('de manaus') || query.includes('saindo de manaus')) return 'manausMaues';
+  if (query.includes('de maues') || query.includes('saindo de maues')) return 'mauesManaus';
+  return conversationContext.route;
+}
 
 function transportAnswer(query) {
-  const reverse = query.includes('maues') && query.includes('manaus') && query.indexOf('manaus') < query.indexOf('maues');
-  const route = reverse ? sailingSchedule.manausMaues : sailingSchedule.mauesManaus;
-  const routeName = reverse ? 'Manaus → Maués' : 'Maués → Manaus';
-  const day = Object.keys(weekdayNames).find(name => query.includes(name));
-  if (!query.includes('manaus')) return 'Você quer viajar de Maués para Manaus ou de Manaus para Maués? Diga também o dia da semana para eu consultar a tabela.';
+  const routeKey = routeFromQuery(query);
+  if (routeKey) conversationContext.route = routeKey;
+  const route = conversationContext.route === 'manausMaues' ? sailingSchedule.manausMaues : sailingSchedule.mauesManaus;
+  const routeName = conversationContext.route === 'manausMaues' ? 'Manaus → Maués' : 'Maués → Manaus';
+  const mentionedDay = Object.keys(weekdayNames).find(name => query.includes(name));
+  const dateMatch = query.match(/(?:\bdia\s+)?(\d{1,2})\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(?:\s+de\s+(\d{4}))?\b/);
+  let requestedDay = mentionedDay;
+  if (dateMatch && dateMatch[3]) {
+    const dayNumber = Number(dateMatch[1]);
+    const monthNumber = monthIndices[dateMatch[2]];
+    const yearNumber = Number(dateMatch[3]);
+    const date = new Date(yearNumber, monthNumber, dayNumber, 12);
+    if (date.getFullYear() !== yearNumber || date.getMonth() !== monthNumber || date.getDate() !== dayNumber) {
+      return 'Essa data não existe no calendário. Confira o dia, mês e ano e tente novamente.';
+    }
+    requestedDay = weekdaysByIndex[date.getDay()];
+  }
+  if (requestedDay) conversationContext.day = requestedDay;
+  const day = conversationContext.day;
+  const dateOnly = /\bdia\s+\d{1,2}\b/.test(query) && !mentionedDay;
+  if (!conversationContext.route) return 'Você quer sair de Maués ou de Manaus? Diga a cidade de destino e o dia da semana para eu consultar a tabela.';
+  if (dateOnly && !dateMatch) return 'A tabela está organizada por dia da semana. Qual é a data completa? Por exemplo: 20 de dezembro de 2026.';
+  if (dateMatch && !dateMatch[3]) return 'Qual é o ano dessa data? Com dia, mês e ano, identifico o dia da semana e consulto a rota.';
   if (!day) {
-    if (reverse) return `Segundo a tabela válida, as saídas de ${routeName} aparecem às 17h de segunda a quinta e no domingo, às 18h na sexta e às 12h no sábado. Qual dia você pretende viajar? Posso informar a embarcação e o telefone.`;
+    if (conversationContext.route === 'manausMaues') return `Segundo a tabela válida, as saídas de ${routeName} aparecem às 17h de segunda a quinta e no domingo, às 18h na sexta e às 12h no sábado. Qual dia você pretende viajar? Posso informar a embarcação e o telefone.`;
     return `Segundo a tabela válida, a saída de ${routeName} aparece às 12h todos os dias. A embarcação e os telefones variam conforme o dia. Qual dia você pretende viajar? Posso informar os detalhes.`;
   }
   const trip = route.find(item => item.day === day);
@@ -63,7 +107,11 @@ function answerFor(input) {
   // onde_comer_dormir, roteiro_turistico and fallback.
   if (has('emergencia','urgencia','hospital','delegacia','policia','bombeiro','acidente','socorro')) return guaranaBot.emergency;
   if (has('falar com','atendente','humano','pessoa','alguem')) return guaranaBot.human;
-  if (has('barco','lancha','fluvial','embarcacao','porto','partida','manaus','transporte')) return transportAnswer(q);
+  const hasBothCities = q.includes('manaus') && q.includes('maues');
+  const hasTravelVerb = has('viajar','viagem','viajo','viajarei','embarcar','embarque','sair','saio','partir','partida','ir para','vou para');
+  const isDateFollowUp = Boolean(conversationContext.route) && (/\bdia\s+\d{1,2}\b/.test(q) || /\b\d{1,2}\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b/.test(q));
+  const isDayFollowUp = Boolean(conversationContext.route) && Object.keys(weekdayNames).some(day => q.includes(day));
+  if (has('barco','lancha','fluvial','embarcacao','porto','partida','manaus','transporte') || (hasBothCities && hasTravelVerb) || isDateFollowUp || isDayFollowUp) return transportAnswer(q);
   if (has('comer','restaurante','alimentacao','hotel','pousada','hospedagem','dormir')) return guaranaBot.services;
   if (has('roteiro','passeio','turismo','turistico','o que fazer','praia','museu','fabrica','guarana','festa','atracao')) return tourismAnswer(q);
   return guaranaBot.fallback;

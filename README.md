@@ -10,6 +10,8 @@ Abra `index.html` em um navegador atualizado. O protótipo roda localmente e nã
 
 - Reconhece intents iniciais de transporte fluvial, roteiro turístico, hospedagem/alimentação, emergência e atendimento humano.
 - Consulta a tabela validada pelo estudante para os trechos Maués–Manaus e Manaus–Maués, por dia da semana.
+- Reconhece perguntas escritas como “segunda vou viajar de Manaus para Maués” e mantém rota e dia durante a conversa para entender perguntas seguintes.
+- Aceita uma data completa (dia, mês e ano) e identifica o dia da semana da partida.
 - Sugere roteiros preliminares com os lugares citados na proposta e pergunta a duração da estadia.
 - Evita inventar horários de embarcação, nomes de estabelecimentos, preços ou contatos locais que ainda não foram verificados.
 - Apresenta números nacionais de emergência: Polícia Militar 190, SAMU 192 e Corpo de Bombeiros 193.
