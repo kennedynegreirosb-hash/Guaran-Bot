@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f5f7fb">
   <title>GuaranáBot | Turismo e logística em Maués</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="voice.css">
 </head>
 <body>
   <main class="app-shell">
@@ -56,8 +57,13 @@
       <form class="composer" id="chat-form">
         <label class="sr-only" for="message-input">Escreva sua pergunta</label>
         <textarea id="message-input" rows="1" placeholder="Escreva sua pergunta..." maxlength="600" required></textarea>
-        <button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button>
-        <div class="composer-hint">Tabela validada pelo responsável pelo projeto. Para mais informações, ligue para a embarcação.</div>
+        <div class="composer-actions">
+          <button class="voice-button" id="voice-input" type="button" aria-label="Perguntar por voz" aria-pressed="false" title="Perguntar por voz">🎙</button>
+          <button class="voice-button" id="voice-output" type="button" aria-label="Ativar leitura das respostas" aria-pressed="false" title="Ativar leitura das respostas">🔊</button>
+          <button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button>
+        </div>
+        <div class="composer-hint" id="composer-hint">Fale sua pergunta ou digite. Ative 🔊 para ouvir as respostas.</div>
+        <div class="voice-status" id="voice-status" aria-live="polite"></div>
       </form>
       </div>
       <section id="builder-view" class="builder-view" aria-labelledby="builder-title" hidden>

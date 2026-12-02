@@ -121,6 +121,10 @@ const messages = document.querySelector('#messages');
 const welcome = document.querySelector('#welcome');
 const form = document.querySelector('#chat-form');
 const input = document.querySelector('#message-input');
+const voiceInputButton = document.querySelector('#voice-input');
+const voiceOutputButton = document.querySelector('#voice-output');
+const voiceStatus = document.querySelector('#voice-status');
+let readResponsesAloud = false;
 
 function addMessage(text, from) {
   if (welcome) welcome.remove();
@@ -134,6 +138,21 @@ function addMessage(text, from) {
   const bubble = document.createElement('div');
   bubble.className = 'bubble'; bubble.textContent = text;
   row.append(bubble); messages.append(row); messages.scrollTop = messages.scrollHeight;
+  if (from === 'assistant' && readResponsesAloud) speakResponse(text);
+}
+
+function speakResponse(text) {
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    voiceStatus.textContent = 'A leitura em voz alta não está disponível neste navegador.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'pt-BR';
+  const portugueseVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase() === 'pt-br')
+    || window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith('pt'));
+  if (portugueseVoice) utterance.voice = portugueseVoice;
+  window.speechSynthesis.speak(utterance);
 }
 
 function send(text) {
@@ -153,6 +172,73 @@ input.addEventListener('input', () => { input.style.height = 'auto'; input.style
 input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
 document.querySelectorAll('[data-prompt]').forEach(button => button.addEventListener('click', () => send(button.dataset.prompt)));
 document.querySelector('#clear-chat').addEventListener('click', () => location.reload());
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let isListening = false;
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'pt-BR';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => {
+    isListening = true;
+    voiceInputButton.classList.add('active');
+    voiceInputButton.setAttribute('aria-pressed', 'true');
+    voiceInputButton.setAttribute('aria-label', 'Parar de ouvir');
+    voiceStatus.textContent = 'Ouvindo. Fale sua pergunta em português.';
+  };
+  recognition.onresult = event => {
+    const spokenText = event.results[0][0].transcript.trim();
+    if (!spokenText) return;
+    input.value = spokenText;
+    voiceStatus.textContent = `Pergunta reconhecida: ${spokenText}`;
+    send(spokenText);
+  };
+  recognition.onerror = event => {
+    const errors = {
+      'not-allowed': 'Permita o uso do microfone nas configurações do navegador para falar com o GuaranáBot.',
+      'service-not-allowed': 'O serviço de reconhecimento de voz não está disponível no navegador.',
+      'no-speech': 'Não ouvi sua pergunta. Toque no microfone e tente novamente.',
+      'network': 'O reconhecimento de voz está indisponível. Tente novamente ou digite sua pergunta.'
+    };
+    voiceStatus.textContent = errors[event.error] || 'Não consegui reconhecer a fala. Tente novamente ou digite sua pergunta.';
+  };
+  recognition.onend = () => {
+    isListening = false;
+    voiceInputButton.classList.remove('active');
+    voiceInputButton.setAttribute('aria-pressed', 'false');
+    voiceInputButton.setAttribute('aria-label', 'Perguntar por voz');
+    if (voiceStatus.textContent.startsWith('Ouvindo.')) voiceStatus.textContent = 'Escuta encerrada.';
+  };
+}
+
+voiceInputButton.addEventListener('click', () => {
+  if (!recognition) {
+    voiceStatus.textContent = 'Este navegador não oferece reconhecimento de voz. Tente no Chrome ou Edge, ou digite sua pergunta.';
+    return;
+  }
+  if (isListening) {
+    recognition.stop();
+    return;
+  }
+  try { recognition.start(); }
+  catch { voiceStatus.textContent = 'Não foi possível iniciar o microfone. Aguarde um instante e tente novamente.'; }
+});
+
+voiceOutputButton.addEventListener('click', () => {
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    voiceStatus.textContent = 'A leitura em voz alta não está disponível neste navegador.';
+    return;
+  }
+  readResponsesAloud = !readResponsesAloud;
+  voiceOutputButton.classList.toggle('active', readResponsesAloud);
+  voiceOutputButton.setAttribute('aria-pressed', String(readResponsesAloud));
+  voiceOutputButton.setAttribute('aria-label', readResponsesAloud ? 'Desativar leitura das respostas' : 'Ativar leitura das respostas');
+  voiceStatus.textContent = readResponsesAloud ? 'Leitura em voz alta ativada.' : 'Leitura em voz alta desativada.';
+  if (!readResponsesAloud) window.speechSynthesis.cancel();
+});
 
 const chatTab = document.querySelector('#chat-tab');
 const builderTab = document.querySelector('#builder-tab');

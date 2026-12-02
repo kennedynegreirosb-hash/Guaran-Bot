@@ -6,6 +6,7 @@
 
 - **Nome:** GuaranáBot (Curumim pode ser usado como nome da persona).
 - **Tom:** acolhedor, prestativo e claro, com expressões regionais leves e compreensíveis para quem visita a cidade.
+- **Voz:** reconhecer perguntas em português do Brasil e permitir a leitura falada das respostas, com controles para ativar e desativar cada função.
 - **Limite:** usar a tabela de barcos validada pelo autor do projeto; não inventar preços, disponibilidade de atrações ou contatos locais que não estejam cadastrados.
 
 ## Intents iniciais
@@ -56,5 +57,7 @@ Fonte oficial para os números: [Ministério das Comunicações — números de 
 - Mostrar quando uma informação foi atualizada e de onde veio.
 - Usar os telefones listados na tabela para dúvidas e informações adicionais sobre as partidas.
 - Não recolher dados pessoais desnecessários nem publicar contatos sem autorização.
+- Pedir acesso ao microfone somente após a pessoa tocar no botão de voz; informar que o reconhecimento depende do navegador.
+- Não gravar nem salvar áudio no protótipo; permitir o uso por texto caso a voz não esteja disponível.
 - Testar com perguntas de turistas, moradores e comerciantes, incluindo casos sem resposta na base.
 - Revisar a exatidão das respostas de emergência e manter fontes oficiais acessíveis.
