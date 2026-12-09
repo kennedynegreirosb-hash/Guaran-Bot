@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Mapa de conversa do GuaranáBot</title>
+  <desc id="desc">Fluxo da abertura à identificação de intenção, com ramificações para transporte, roteiro, cultura, serviços, emergência, atendimento humano e fallback.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52745b"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#183d32} .title{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#587166}
+      .node{fill:#f5f7ef;stroke:#52745b;stroke-width:2;rx:18}.decision{fill:#fff2d7;stroke:#bd8140;stroke-width:2}
+      .safe{fill:#e8f2ed;stroke:#3c765d;stroke-width:2;rx:18}.warn{fill:#fff0eb;stroke:#b96650;stroke-width:2;rx:18}
+      .label{font-size:18px;font-weight:650}.small{font-size:15px}.line{fill:none;stroke:#52745b;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="900" fill="#fbfaf4"/>
+  <text x="600" y="48" text-anchor="middle" class="title">Mapa de conversa — GuaranáBot</text>
+  <text x="600" y="78" text-anchor="middle" class="sub">Fluxo híbrido: regras para dados confirmados e IA limitada por fontes</text>
+  <rect class="node" x="440" y="105" width="320" height="62"/>
+  <text class="label" x="600" y="143" text-anchor="middle">Início / boas-vindas</text>
+  <path class="line" d="M600 167 V202"/>
+  <polygon class="decision" points="600,198 760,250 600,302 440,250"/>
+  <text class="label" x="600" y="246" text-anchor="middle">Identificar intenção</text>
+  <text class="small" x="600" y="270" text-anchor="middle">e aproveitar contexto</text>
+
+  <path class="line" d="M440 250 H170 V340"/><text class="small" x="270" y="237">Transporte</text>
+  <path class="line" d="M490 285 L365 340"/><text class="small" x="400" y="318">Roteiro</text>
+  <path class="line" d="M565 300 L550 340"/><text class="small" x="515" y="327">Cultura / serviços</text>
+  <path class="line" d="M635 300 L680 340"/><text class="small" x="685" y="326">Emergência</text>
+  <path class="line" d="M710 285 L850 340"/><text class="small" x="795" y="317">Humano</text>
+  <path class="line" d="M760 250 H1030 V340"/><text class="small" x="920" y="237">Não entendeu</text>
+
+  <rect class="node" x="45" y="340" width="250" height="104"/>
+  <text class="label" x="170" y="371" text-anchor="middle">Transporte</text>
+  <text class="small" x="170" y="397" text-anchor="middle">Confirmar rota + dia</text><text class="small" x="170" y="420" text-anchor="middle">Consultar tabela local</text>
+  <rect class="node" x="320" y="340" width="250" height="104"/>
+  <text class="label" x="445" y="371" text-anchor="middle">Roteiro turístico</text>
+  <text class="small" x="445" y="397" text-anchor="middle">Perguntar duração</text><text class="small" x="445" y="420" text-anchor="middle">Sugestão preliminar</text>
+  <rect class="node" x="595" y="340" width="250" height="104"/>
+  <text class="label" x="720" y="371" text-anchor="middle">Cultura / serviços</text>
+  <text class="small" x="720" y="397" text-anchor="middle">Usar fontes autorizadas</text><text class="small" x="720" y="420" text-anchor="middle">Sem cadastro: explicar limite</text>
+  <rect class="safe" x="870" y="340" width="250" height="104"/>
+  <text class="label" x="995" y="371" text-anchor="middle">Emergência</text>
+  <text class="small" x="995" y="397" text-anchor="middle">Informar 190 / 192 / 193</text><text class="small" x="995" y="420" text-anchor="middle">Sem perguntas que atrasem</text>
+
+  <path class="line" d="M170 444 V495 H300"/><path class="line" d="M445 444 V495"/><path class="line" d="M720 444 V495 H650"/><path class="line" d="M995 444 V495 H780"/>
+  <rect class="decision" x="300" y="490" width="480" height="86" rx="14"/>
+  <text class="label" x="540" y="524" text-anchor="middle">A fonte documenta a resposta?</text>
+  <text class="small" x="540" y="551" text-anchor="middle">Se sim, responder; se não, declarar o limite</text>
+  <path class="line" d="M420 576 V627 H300"/><text class="small" x="334" y="610">Sim</text>
+  <path class="line" d="M660 576 V627 H800"/><text class="small" x="711" y="610">Não / falha</text>
+  <rect class="safe" x="100" y="627" width="400" height="84"/>
+  <text class="label" x="300" y="660" text-anchor="middle">Responder com clareza</text>
+  <text class="small" x="300" y="686" text-anchor="middle">Citar dado e ressalva, se necessária</text>
+  <rect class="warn" x="600" y="627" width="400" height="84"/>
+  <text class="label" x="800" y="660" text-anchor="middle">Fallback seguro</text>
+  <text class="small" x="800" y="686" text-anchor="middle">Não inventar; pedir detalhe ou indicar confirmação</text>
+  <path class="line" d="M300 711 V770 H600"/><path class="line" d="M800 711 V770 H600"/>
+  <rect class="node" x="400" y="770" width="400" height="70"/>
+  <text class="label" x="600" y="800" text-anchor="middle">Continuar, corrigir intenção ou encerrar</text>
+  <text class="small" x="600" y="823" text-anchor="middle">Pedido de humano: informar que handoff não está ativo</text>
+  <text class="small" x="600" y="872" text-anchor="middle" style="fill:#587166">A LLM pode interpretar e redigir; dados factuais vêm de fontes verificadas.</text>
+</svg>
