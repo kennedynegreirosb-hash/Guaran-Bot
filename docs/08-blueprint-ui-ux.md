@@ -64,7 +64,9 @@ O protótipo também apresenta uma área de formulário para gerar a proposta da
 
 ## Protótipo e validação
 
-A interface navegável atual está implementada em `index.html`, `styles.css` e `app.js`. Ela serve como protótipo visual e funcional em código, com comportamentos locais por regras. **Ainda não há um arquivo de protótipo nativo no Figma.** Este documento reúne as decisões para orientar a criação dos frames e a implementação posterior; não afirma que uma tela foi publicada no Figma.
+A interface navegável atual está implementada em `index.html`, `styles.css` e `app.js`. Ela serve como protótipo visual e funcional em código, com comportamentos locais por regras. O protótipo visual também está disponível como [arquivo editável no Figma](https://www.figma.com/design/uqFsRHxOeVVu34kUcPyzUq), na página “01 — Telas”.
+
+O arquivo contém telas de boas-vindas e resposta de transporte em desktop e celular. O atalho “Barco Manaus → Maués” navega à tela de resposta correspondente nos dois formatos. Os elementos foram montados em camadas editáveis. A família tipográfica usada no Figma é Inter, por ser a opção disponível no arquivo; a interface em código continua usando a pilha de fontes do sistema definida em `styles.css`.
 
 Antes de avançar, revisar o protótipo com tarefas curtas:
 

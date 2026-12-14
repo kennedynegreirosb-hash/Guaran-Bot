@@ -34,6 +34,7 @@ Toque no microfone para falar a pergunta; o navegador solicitará permissão de 
 - `docs/01-problema.md` — proposta da Etapa 1, na estrutura solicitada.
 - `docs/02-blueprint.md` — persona, intents, fluxo, fontes necessárias, plataforma e cuidados para o Desafio 01.
 - `docs/08-blueprint-ui-ux.md` — jornada, estrutura da interface, mensagens, acessibilidade e validação do protótipo.
+- [Protótipo visual editável no Figma](https://www.figma.com/design/uqFsRHxOeVVu34kUcPyzUq) — telas desktop e celular com navegação para a resposta de transporte.
 - `docs/horarios-fluviais.md` — tabela de embarcações validada pelo estudante.
 - `docs/referencias-culturais.md` — referência oficial e princípios visuais respeitosos.
 
